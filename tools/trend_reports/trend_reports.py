@@ -1,5 +1,6 @@
 import os
 import sys
+from tqdm import tqdm
 from utils.auth import get_spotify_client, SpotifyAuthError
 from utils.helpers import get_all_tracks
 

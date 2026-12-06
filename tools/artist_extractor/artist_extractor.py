@@ -1,4 +1,5 @@
 import os
+import sys
 from utils.auth import get_spotify_client, SpotifyAuthError
 from utils.helpers import select_playlist, get_all_tracks
 
