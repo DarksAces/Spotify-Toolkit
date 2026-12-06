@@ -5,7 +5,7 @@ a = Analysis(
     ['main_build.py'],
     pathex=[],
     binaries=[],
-    datas=[('utils', 'utils'), ('delete_duplicates', 'delete_duplicates'), ('metadata_export', 'metadata_export'), ('library_backup', 'library_backup'), ('smart_shuffle', 'smart_shuffle'), ('separate_genres', 'separate_genres'), ('separate_artists', 'separate_artists'), ('top_tracks_generator', 'top_tracks_generator'), ('trend_reports', 'trend_reports'), ('mood_mixer', 'mood_mixer'), ('dead_tracks_detector', 'dead_tracks_detector'), ('discovery_engine', 'discovery_engine'), ('C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\customtkinter', 'customtkinter')],
+    datas=[('utils', 'utils'), ('tools', 'tools'), ('C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\customtkinter', 'customtkinter')],
     hiddenimports=['spotipy', 'customtkinter', 'difflib', 'PIL.Image', 'PIL.ImageTk', 'darkdetect', 'tqdm', 'dotenv'],
     hookspath=[],
     hooksconfig={},

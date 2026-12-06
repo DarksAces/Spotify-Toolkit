@@ -12,19 +12,19 @@ def clear_screen():
 
 def main_menu():
     scripts = {
-        "1": ("Delete Duplicates", "delete_duplicates/delete_duplicates.py"),
-        "2": ("Artist Extractor", "artist_extractor/artist_extractor.py"),
-        "3": ("Separate Genres", "separate_genres/separate_genres.py"),
-        "4": ("Separate Artists", "separate_artists/separate_artists.py"),
-        "5": ("Top Tracks Generator", "top_tracks_generator/top_tracks_generator.py"),
-        "6": ("Smart Shuffle", "smart_shuffle/smart_shuffle.py"),
-        "7": ("Playlist Duration (Time)", "playlist_time/playlist_time.py"),
-        "8": ("Reorder Tracks", "reorder_tracks/reorder_tracks.py"),
-        "9": ("Trend Reports", "trend_reports/trend_reports.py"),
-        "10": ("Metadata Export", "metadata_export/metadata_export.py"),
-        "11": ("Playlist Merger", "playlist_merger/playlist_merger.py"),
-        "12": ("Mood Mixer", "mood_mixer/mood_mixer.py"),
-        "13": ("Library Backup", "library_backup/library_backup.py")
+        "1": ("Delete Duplicates", "tools/delete_duplicates/delete_duplicates.py"),
+        "2": ("Artist Extractor", "tools/artist_extractor/artist_extractor.py"),
+        "3": ("Separate Genres", "tools/separate_genres/separate_genres.py"),
+        "4": ("Separate Artists", "tools/separate_artists/separate_artists.py"),
+        "5": ("Top Tracks Generator", "tools/top_tracks_generator/top_tracks_generator.py"),
+        "6": ("Smart Shuffle", "tools/smart_shuffle/smart_shuffle.py"),
+        "7": ("Playlist Duration (Time)", "tools/playlist_time/playlist_time.py"),
+        "8": ("Reorder Tracks", "tools/reorder_tracks/reorder_tracks.py"),
+        "9": ("Trend Reports", "tools/trend_reports/trend_reports.py"),
+        "10": ("Metadata Export", "tools/metadata_export/metadata_export.py"),
+        "11": ("Playlist Merger", "tools/playlist_merger/playlist_merger.py"),
+        "12": ("Mood Mixer", "tools/mood_mixer/mood_mixer.py"),
+        "13": ("Library Backup", "tools/library_backup/library_backup.py")
     }
 
     while True:
@@ -57,7 +57,10 @@ def main_menu():
 
             print(f"\n🚀 Iniciando: {name}...\n")
             try:
-                subprocess.run([sys.executable, full_path], check=True)
+                env = os.environ.copy()
+                project_root = os.path.abspath(os.path.dirname(__file__))
+                env["PYTHONPATH"] = project_root + os.pathsep + env.get("PYTHONPATH", "")
+                subprocess.run([sys.executable, full_path], env=env, check=True)
             except Exception as e:
                 print(f"❌ Error al ejecutar el script: {e}")
             

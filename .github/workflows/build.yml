@@ -43,34 +43,12 @@ jobs:
         $content = $content -replace 'load_dotenv\(\) # \[CREDENTIALS_MARKER\]', "os.environ['SPOTIFY_CLIENT_ID']='${env:SPOTIFY_CLIENT_ID}'; os.environ['SPOTIFY_REDIRECT_URI']='${env:SPOTIFY_REDIRECT_URI}'"
         Set-Content main_build.py $content
 
-        # Lista de carpetas a incluir (soporta nombres viejos y nuevos)
-        $potentialFolders = @(
-            "delete_duplicates", "Delete Duplicates",
-            "artist_extractor", "Artist Extractor",
-            "reorder_tracks", "Reorder",
-            "separate_artists", "Separate Artists",
-            "separate_genres", "Separate Genres",
-            "smart_shuffle", "Shuffle",
-            "playlist_time", "Playlist Time",
-            "top_tracks_generator", "Top Tracks Generator",
-            "trend_reports", "trend_reports",
-            "metadata_export", "metadata_export",
-            "discovery_engine", "discovery_engine",
-            "dead_tracks_detector", "dead_tracks_detector",
-            "trend_reports", "trend_reports",
-            "utils", "utils"
-        )
-
+        # Lista de carpetas a incluir
         $dataArgs = @()
-        for ($i=0; $i -lt $potentialFolders.Length; $i+=2) {
-            $newDir = $potentialFolders[$i]
-            $oldDir = $potentialFolders[$i+1]
-            if (Test-Path $newDir) { 
+        foreach ($dir in @("tools", "utils")) {
+            if (Test-Path $dir) {
                 $dataArgs += "--add-data"
-                $dataArgs += "$newDir;$newDir"
-            } elseif (Test-Path $oldDir) {
-                $dataArgs += "--add-data"
-                $dataArgs += "$oldDir;$oldDir"
+                $dataArgs += "$dir;$dir"
             }
         }
 

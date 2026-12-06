@@ -37,7 +37,7 @@ with patch("spotipy.oauth2.SpotifyPKCE"), patch("spotipy.Spotify"), \
          "SPOTIFY_CLIENT_ID": "fake_id",
          "SPOTIFY_REDIRECT_URI": "http://localhost/cb",
      }):
-    from metadata_export.metadata_export import flatten_track, export_to_csv, export_to_json
+    from tools.metadata_export.metadata_export import flatten_track, export_to_csv, export_to_json
 
 
 # ===========================================================================

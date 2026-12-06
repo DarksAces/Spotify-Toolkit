@@ -6,16 +6,7 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        ('delete_duplicates', 'delete_duplicates'),
-        ('artist_extractor', 'artist_extractor'),
-        ('reorder_tracks', 'reorder_tracks'),
-        ('separate_artists', 'separate_artists'),
-        ('separate_genres', 'separate_genres'),
-        ('smart_shuffle', 'smart_shuffle'),
-        ('playlist_time', 'playlist_time'),
-        ('top_tracks_generator', 'top_tracks_generator'),
-        ('trend_reports', 'trend_reports'),
-        ('metadata_export', 'metadata_export'),
+        ('tools', 'tools'),
         ('utils', 'utils')
     ],
     hiddenimports=['spotipy', 'customtkinter', 'difflib', 'tqdm'],

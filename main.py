@@ -505,9 +505,9 @@ class SpotifyToolkitApp(ctk.CTk):
         self.content_frame.grid_columnconfigure((0, 1), weight=1)
         ctk.CTkLabel(self.content_frame, text=T['clean_title'], font=self.font_title, text_color=self.text_color).grid(row=0, column=0, columnspan=2, pady=(0, 20), sticky="w")
         tools = [
-            (T['btn_delete_duplicates'], T['desc_delete_duplicates'], "delete_duplicates/delete_duplicates.py"),
-            (T['btn_smart_shuffle'],     T['desc_smart_shuffle'],     "smart_shuffle/smart_shuffle.py"),
-            (T['btn_dead_tracks'],       T['desc_dead_tracks'],       "dead_tracks_detector/dead_tracks_detector.py"),
+            (T['btn_delete_duplicates'], T['desc_delete_duplicates'], "tools/delete_duplicates/delete_duplicates.py"),
+            (T['btn_smart_shuffle'],     T['desc_smart_shuffle'],     "tools/smart_shuffle/smart_shuffle.py"),
+            (T['btn_dead_tracks'],       T['desc_dead_tracks'],       "tools/dead_tracks_detector/dead_tracks_detector.py"),
         ]
         for i, (name, desc, path) in enumerate(tools):
             self.add_tool_card(name, desc, path, (i // 2) + 1, i % 2)
@@ -519,9 +519,9 @@ class SpotifyToolkitApp(ctk.CTk):
         self.content_frame.grid_columnconfigure((0, 1), weight=1)
         ctk.CTkLabel(self.content_frame, text=T['organize_title'], font=self.font_title, text_color=self.text_color).grid(row=0, column=0, columnspan=2, pady=(0, 20), sticky="w")
         tools = [
-            (T['btn_separate_genres'],  T['desc_separate_genres'],  "separate_genres/separate_genres.py"),
-            (T['btn_separate_artists'], T['desc_separate_artists'], "separate_artists/separate_artists.py"),
-            (T['btn_reorder_tracks'],   T['desc_reorder_tracks'],   "reorder_tracks/reorder_tracks.py"),
+            (T['btn_separate_genres'],  T['desc_separate_genres'],  "tools/separate_genres/separate_genres.py"),
+            (T['btn_separate_artists'], T['desc_separate_artists'], "tools/separate_artists/separate_artists.py"),
+            (T['btn_reorder_tracks'],   T['desc_reorder_tracks'],   "tools/reorder_tracks/reorder_tracks.py"),
         ]
         for i, (name, desc, path) in enumerate(tools):
             self.add_tool_card(name, desc, path, (i // 2) + 1, i % 2)
@@ -533,11 +533,11 @@ class SpotifyToolkitApp(ctk.CTk):
         self.content_frame.grid_columnconfigure((0, 1), weight=1)
         ctk.CTkLabel(self.content_frame, text=T['utils_title'], font=self.font_title, text_color=self.text_color).grid(row=0, column=0, columnspan=2, pady=(0, 20), sticky="w")
         tools = [
-            (T['btn_metadata_export'],  T['desc_metadata_export'],  "metadata_export/metadata_export.py"),
-            (T['btn_library_backup'],   T['desc_library_backup'],   "library_backup/library_backup.py"),
-            (T['btn_playlist_merger'],  T['desc_playlist_merger'],  "playlist_merger/playlist_merger.py"),
-            (T['btn_playlist_time'],    T['desc_playlist_time'],    "playlist_time/playlist_time.py"),
-            (T['btn_artist_extractor'], T['desc_artist_extractor'], "artist_extractor/artist_extractor.py"),
+            (T['btn_metadata_export'],  T['desc_metadata_export'],  "tools/metadata_export/metadata_export.py"),
+            (T['btn_library_backup'],   T['desc_library_backup'],   "tools/library_backup/library_backup.py"),
+            (T['btn_playlist_merger'],  T['desc_playlist_merger'],  "tools/playlist_merger/playlist_merger.py"),
+            (T['btn_playlist_time'],    T['desc_playlist_time'],    "tools/playlist_time/playlist_time.py"),
+            (T['btn_artist_extractor'], T['desc_artist_extractor'], "tools/artist_extractor/artist_extractor.py"),
         ]
         for i, (name, desc, path) in enumerate(tools):
             self.add_tool_card(name, desc, path, (i // 2) + 1, i % 2)
@@ -549,10 +549,10 @@ class SpotifyToolkitApp(ctk.CTk):
         self.content_frame.grid_columnconfigure((0, 1), weight=1)
         ctk.CTkLabel(self.content_frame, text=T['stats_title'], font=self.font_title, text_color=self.text_color).grid(row=0, column=0, columnspan=2, pady=(0, 20), sticky="w")
         tools = [
-            (T['btn_top_tracks'],       T['desc_top_tracks'],       "top_tracks_generator/top_tracks_generator.py"),
-            (T['btn_trend_reports'],    T['desc_trend_reports'],    "trend_reports/trend_reports.py"),
-            (T['btn_mood_mixer'],       T['desc_mood_mixer'],       "mood_mixer/mood_mixer.py"),
-            (T['btn_discovery_engine'], T['desc_discovery_engine'], "discovery_engine/discovery_engine.py"),
+            (T['btn_top_tracks'],       T['desc_top_tracks'],       "tools/top_tracks_generator/top_tracks_generator.py"),
+            (T['btn_trend_reports'],    T['desc_trend_reports'],    "tools/trend_reports/trend_reports.py"),
+            (T['btn_mood_mixer'],       T['desc_mood_mixer'],       "tools/mood_mixer/mood_mixer.py"),
+            (T['btn_discovery_engine'], T['desc_discovery_engine'], "tools/discovery_engine/discovery_engine.py"),
         ]
         for i, (name, desc, path) in enumerate(tools):
             self.add_tool_card(name, desc, path, (i // 2) + 1, i % 2)
