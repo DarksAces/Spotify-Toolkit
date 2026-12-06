@@ -92,7 +92,7 @@ def select_playlist(sp, prompt="Elige una playlist:", include_liked=False):
         
     for i, pl in enumerate(playlists, start=1):
         name = pl.get('name', 'Unknown Playlist')
-        tracks_info = pl.get('tracks', {})
+        tracks_info = pl.get('items') or pl.get('tracks') or {}
         total_tracks = tracks_info.get('total', 0) if isinstance(tracks_info, dict) else 0
         print(f"{i}: {name} ({total_tracks} {HT['tracks_count']})")
     
@@ -127,7 +127,7 @@ def select_playlist(sp, prompt="Elige una playlist:", include_liked=False):
                 for i, pl in enumerate(matches, start=1):
                     original_idx = playlists.index(pl) + 1
                     name = pl.get('name', 'Unknown Playlist')
-                    tracks_info = pl.get('tracks', {})
+                    tracks_info = pl.get('items') or pl.get('tracks') or {}
                     total_tracks = tracks_info.get('total', 0) if isinstance(tracks_info, dict) else 0
                     print(f"{original_idx}: {name} ({total_tracks} {HT['tracks_count']})")
                 print(HT['write_exact'])
@@ -144,7 +144,12 @@ def get_all_tracks(sp, mode, playlist_id=None, market=None):
         else:
             desc = HT['getting_playlist']
             print(desc)
-            results = sp.playlist_tracks(playlist_id, market=market)
+            try:
+                results = sp.playlist_tracks(playlist_id, market=market)
+            except Exception:
+                # Fallback para la API de Spotify 2026 (/playlists/{id}/items)
+                params = {"market": market} if market else {}
+                results = sp._get(f"playlists/{playlist_id}/items", **params)
             total = results.get('total', 0)
         
         fetched = 0
@@ -163,8 +168,16 @@ def get_all_tracks(sp, mode, playlist_id=None, market=None):
     except Exception as e:
         print(f"⚠️ Error al obtener canciones: {e}")
     
-    # Filtrar tracks válidos
-    tracks = [t for t in tracks if t and isinstance(t, dict) and t.get('track') and t['track'].get('id')]
+    # Filtrar tracks válidos (soportando 'track' y el nuevo campo 'item' de Spotify API 2026)
+    valid_tracks = []
+    for t in tracks:
+        if not t or not isinstance(t, dict):
+            continue
+        if not t.get('track') and isinstance(t.get('item'), dict):
+            t['track'] = t['item']
+        if t.get('track') and t['track'].get('id'):
+            valid_tracks.append(t)
+    tracks = valid_tracks
     print(f"\n{HT['total_obtained']} {len(tracks)}")
     print("PROG:100") # Aseguramos bandera al terminar
     return tracks
