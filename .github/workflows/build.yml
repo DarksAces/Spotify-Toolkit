@@ -57,8 +57,8 @@ jobs:
         $dataArgs += "--add-data"
         $dataArgs += "$ctkPath;customtkinter"
 
-        # Ejecución de PyInstaller con splatting (@dataArgs) para evitar errores de parseo en PowerShell
-        & python -m PyInstaller --noconfirm --onefile --windowed --name "SpotifyToolkit" `
+        # Ejecución de PyInstaller en modo --onedir --noupx para reducir falsos positivos de Windows Defender
+        & python -m PyInstaller --noconfirm --onedir --noupx --windowed --name "SpotifyToolkit" `
           --hidden-import=spotipy `
           --hidden-import=customtkinter `
           --hidden-import=difflib `
@@ -69,16 +69,18 @@ jobs:
           @dataArgs `
           main_build.py
 
+        Compress-Archive -Path "dist/SpotifyToolkit" -DestinationPath "dist/SpotifyToolkit-Windows.zip" -Force
+
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: SpotifyToolkit-EXE
-        path: dist/SpotifyToolkit.exe
+        name: SpotifyToolkit-Windows
+        path: dist/SpotifyToolkit-Windows.zip
 
     - name: Create Release
       if: startsWith(github.ref, 'refs/tags/')
       uses: softprops/action-gh-release@v2
       with:
-        files: dist/SpotifyToolkit.exe
+        files: dist/SpotifyToolkit-Windows.zip
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

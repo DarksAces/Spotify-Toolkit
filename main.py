@@ -3,6 +3,7 @@ import os
 import sys
 import subprocess
 import threading
+import queue
 import time
 import runpy
 import io
@@ -201,7 +202,9 @@ class SpotifyToolkitApp(ctk.CTk):
         self.font_subtitle = ctk.CTkFont(family="Inter", size=16, weight="bold")
         self.font_desc = ctk.CTkFont(family="Inter", size=13)
         
-        self.current_process = None
+        self.is_running = False
+        self.input_queue = queue.Queue()
+        self.stop_event = threading.Event()
 
         # Sidebar
         self.sidebar_frame = ctk.CTkFrame(self, width=220, corner_radius=0, fg_color=self.sidebar_color)
@@ -395,68 +398,101 @@ class SpotifyToolkitApp(ctk.CTk):
         self.after(0, _append)
 
     def send_input_to_script(self):
-        if self.current_process and self.current_process.poll() is None:
+        if self.is_running:
             cmd = self.command_entry.get()
             try:
-                self.current_process.stdin.write(cmd + "\n")
-                self.current_process.stdin.flush()
+                self.input_queue.put(cmd + "\n")
                 self.add_log(f"> {cmd}")
                 self.command_entry.delete(0, "end")
             except Exception as e:
                 self.add_log(f"{T['error_input']}{e}")
 
     def stop_current_process(self):
-        if self.current_process and self.current_process.poll() is None:
-            self.current_process.terminate()
+        if self.is_running:
+            self.stop_event.set()
+            self.input_queue.put(None)
             self.add_log(T['cancelled'])
 
     def run_script_thread(self, script_path):
-        if self.current_process and self.current_process.poll() is None:
+        if self.is_running:
             self.add_log(T['already_running'])
             return
 
+        self.is_running = True
+        self.stop_event.clear()
+        while not self.input_queue.empty():
+            try:
+                self.input_queue.get_nowait()
+            except queue.Empty:
+                break
+
+        app = self
+
+        class _GuiStdout:
+            def write(self, text):
+                if app.stop_event.is_set():
+                    raise KeyboardInterrupt("Cancelled by user")
+                if text:
+                    app.add_log_raw(text)
+                return len(text)
+
+            def flush(self):
+                pass
+
+            def isatty(self):
+                return False
+
+        class _GuiStdin:
+            def readline(self):
+                val = app.input_queue.get()
+                if val is None or app.stop_event.is_set():
+                    raise KeyboardInterrupt("Cancelled by user")
+                return val
+
         def run():
-            self.send_button.configure(state="normal")
-            self.stop_button.configure(state="normal")
-            self.command_entry.focus()
-            self.progress_bar.set(0)
+            self.after(0, lambda: self.send_button.configure(state="normal"))
+            self.after(0, lambda: self.stop_button.configure(state="normal"))
+            self.after(0, self.command_entry.focus)
+            self.after(0, lambda: self.progress_bar.set(0))
             abs_script_path = get_resource_path(script_path)
             self.add_log(f"{T['running']} {os.path.basename(script_path)}")
-            
+
+            orig_stdout, orig_stderr, orig_stdin = sys.stdout, sys.stderr, sys.stdin
+            orig_cwd = os.getcwd()
+
             try:
-                env = os.environ.copy()
-                env['PYTHONIOENCODING'] = 'utf-8'
-                env['PYTHONUNBUFFERED'] = "1"
+                if not os.path.exists(abs_script_path):
+                    raise FileNotFoundError(abs_script_path)
 
-                if hasattr(sys, '_MEIPASS'):
-                    cmd = [sys.executable, "--run", abs_script_path]
-                else:
-                    cmd = [sys.executable, sys.argv[0], "--run", abs_script_path]
+                base_dir = sys._MEIPASS if hasattr(sys, '_MEIPASS') else get_base_path()
+                if base_dir not in sys.path:
+                    sys.path.insert(0, base_dir)
 
-                self.current_process = subprocess.Popen(
-                    cmd, env=env, stdin=subprocess.PIPE,
-                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, encoding='utf-8', errors='replace', bufsize=0,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
-                )
+                sys.stdout = _GuiStdout()
+                sys.stderr = sys.stdout
+                sys.stdin = _GuiStdin()
+                os.chdir(os.path.dirname(abs_script_path))
 
-                while True:
-                    line = self.current_process.stdout.readline()
-                    if not line:
-                        if self.current_process.poll() is not None:
-                            break
-                        continue
-                    self.add_log_raw(line)
-                
-                self.current_process.wait()
-
+                orig_argv = sys.argv[:]
+                sys.argv = [abs_script_path]
+                try:
+                    runpy.run_path(abs_script_path, run_name="__main__")
+                finally:
+                    sys.argv = orig_argv
+            except (KeyboardInterrupt, SystemExit):
+                pass
             except Exception as e:
-                self.add_log(f"❌ Error crítico: {e}")
-            
-            self.add_log(T['finished'])
-            self.send_button.configure(state="disabled")
-            self.stop_button.configure(state="disabled")
-            self.current_process = None
+                app.add_log(f"{T['error_fatal']}{e}")
+            finally:
+                sys.stdout, sys.stderr, sys.stdin = orig_stdout, orig_stderr, orig_stdin
+                try:
+                    os.chdir(orig_cwd)
+                except Exception:
+                    pass
+                self.is_running = False
+                self.add_log(T['finished'])
+                self.after(0, lambda: self.send_button.configure(state="disabled"))
+                self.after(0, lambda: self.stop_button.configure(state="disabled"))
 
         threading.Thread(target=run, daemon=True).start()
 

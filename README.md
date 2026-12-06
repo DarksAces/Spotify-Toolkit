@@ -4,7 +4,7 @@
 
 A powerful, all-in-one GUI suite designed to manage, clean, and optimize your Spotify library with ease.
 
-[![Download Latest EXE](https://img.shields.io/badge/⬇️_Download_SpotifyToolkit.exe-Latest_Release-1DB954?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit.exe)
+[![Download Latest ZIP](https://img.shields.io/badge/⬇️_Download_SpotifyToolkit_(Windows)-Latest_Release-1DB954?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit-Windows.zip)
 [![All Releases](https://img.shields.io/badge/📦_All_Releases-View_Versions-282828?style=for-the-badge&logo=github)](https://github.com/DarksAces/Spotify-Toolkit/releases)
 
 <br>
@@ -24,7 +24,7 @@ A powerful, all-in-one GUI suite designed to manage, clean, and optimize your Sp
 
 ### 🚀 Quick Start (Plug & Play)
 
-1.  **Download:** [**Direct Download `SpotifyToolkit.exe`**](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit.exe) (or browse all versions in [Releases](https://github.com/DarksAces/Spotify-Toolkit/releases)).
+1.  **Download:** [**Direct Download `SpotifyToolkit-Windows.zip`**](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit-Windows.zip) (or browse all versions in [Releases](https://github.com/DarksAces/Spotify-Toolkit/releases)), extract the ZIP, and run `SpotifyToolkit.exe`.
 2.  **No Setup Required:** The official executable is pre-configured. You **don't** need to create a Spotify Developer account or deal with Client IDs.
 3.  **🛡️ Security Note:** > [!IMPORTANT]
     > As an Open Source project without a paid digital signature, Windows SmartScreen might flag the file. This is a **False Positive**.
@@ -50,7 +50,7 @@ A powerful, all-in-one GUI suite designed to manage, clean, and optimize your Sp
 
 ### 🚀 Inicio Rápido (Plug & Play)
 
-1.  **Descarga:** [**Descarga directa de `SpotifyToolkit.exe`**](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit.exe) (o mira todas las versiones en [Releases](https://github.com/DarksAces/Spotify-Toolkit/releases)).
+1.  **Descarga:** [**Descarga directa de `SpotifyToolkit-Windows.zip`**](https://github.com/DarksAces/Spotify-Toolkit/releases/latest/download/SpotifyToolkit-Windows.zip) (o mira todas las versiones en [Releases](https://github.com/DarksAces/Spotify-Toolkit/releases)), descomprime el ZIP y abre `SpotifyToolkit.exe`.
 2.  **Sin Configuración:** El ejecutable oficial ya viene configurado. **No** necesitas crear una cuenta de desarrollador ni configurar Client IDs.
 3.  **🛡️ Nota de Seguridad:**
     > [!IMPORTANT]
